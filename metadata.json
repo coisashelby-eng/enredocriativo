@@ -1,0 +1,6 @@
+{
+  "name": "Enredo Criativo — Músicas Personalizadas",
+  "description": "Transforme suas histórias, sentimentos e lembranças em uma música única e personalizada. Ouça sua prévia antes de pagar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

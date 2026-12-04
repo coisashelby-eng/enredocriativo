@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-primary: #101010;
+    --bg-secondary: #242424;
+    --text-primary: #EDE6CF;
+    --accent-green: #B5E34B;
+    --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #101010;
+    color: #EDE6CF;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom utility classes for Enredo editorial glassmorphism & organic waves */
+.enredo-glass {
+  background: linear-gradient(145deg, rgba(42, 44, 34, 0.72) 0%, rgba(26, 27, 22, 0.84) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(237, 230, 207, 0.14);
+}
+
+.enredo-glass-strong {
+  background: linear-gradient(145deg, rgba(46, 50, 36, 0.85) 0%, rgba(22, 23, 18, 0.94) 100%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(237, 230, 207, 0.18);
+}
+
+.enredo-glass-active {
+  background: linear-gradient(145deg, rgba(72, 88, 36, 0.52) 0%, rgba(30, 35, 20, 0.88) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid #B5E34B;
+  box-shadow: 0 12px 36px -10px rgba(181, 227, 75, 0.22);
+}
+
+.enredo-pill-cta {
+  background: linear-gradient(90deg, #C4EE5D 0%, #B5E34B 55%, #A6D63B 100%);
+  color: #101010;
+  box-shadow: 0 8px 28px -6px rgba(181, 227, 75, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+.enredo-pill-cta:hover {
+  background: linear-gradient(90deg, #CDF36D 0%, #BEEA56 55%, #B0DF46 100%);
+  box-shadow: 0 12px 34px -6px rgba(181, 227, 75, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+/* Hide scrollbars on horizontal carousels while keeping touch scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
