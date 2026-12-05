@@ -124,11 +124,10 @@ export const HowItWorksAndMiniensaioSection: React.FC<HowItWorksAndMiniensaioSec
                         setSliderPercent(50);
                         trackEnredoEvent('select_miniensaio_tab', { tab_id: item.id });
                       }}
-                      className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                        active
+                      className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${active
                           ? 'bg-[#B5E34B] text-[#101010] shadow-md'
                           : 'enredo-glass text-[#EDE6CF]/80 hover:text-[#EDE6CF]'
-                      }`}
+                        }`}
                     >
                       {item.categoryLabel}
                     </button>
@@ -162,7 +161,7 @@ export const HowItWorksAndMiniensaioSection: React.FC<HowItWorksAndMiniensaioSec
 
             {/* Right Interactive Before / After Photo Comparator */}
             <div className="lg:col-span-7">
-              <div className="enredo-glass-strong rounded-[30px] p-4 sm:p-5">
+              <div className="enredo-glass-strong rounded-[30px] p-4 sm:p-5 max-w-md mx-auto">
                 <div
                   ref={containerRef}
                   onPointerDown={(e) => {
@@ -179,7 +178,7 @@ export const HowItWorksAndMiniensaioSection: React.FC<HowItWorksAndMiniensaioSec
                   onPointerLeave={() => {
                     isDraggingRef.current = false;
                   }}
-                  className="relative w-full aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden select-none touch-pan-y cursor-ew-resize border border-[#EDE6CF]/20"
+                  className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden select-none touch-pan-y cursor-ew-resize border border-[#EDE6CF]/20"
                 >
                   {/* Base Layer: AFTER (IA Studio Result) */}
                   <img
@@ -187,7 +186,7 @@ export const HowItWorksAndMiniensaioSection: React.FC<HowItWorksAndMiniensaioSec
                     alt={`${currentExample.categoryLabel} — Resultado digital Depois (IA)`}
                     loading="lazy"
                     referrerPolicy="no-referrer"
-                    className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                    className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none"
                   />
 
                   {/* Clipped Overlay Layer: BEFORE (Reference photo) */}
@@ -200,10 +199,7 @@ export const HowItWorksAndMiniensaioSection: React.FC<HowItWorksAndMiniensaioSec
                       alt={`${currentExample.categoryLabel} — Fotografia de referência Antes`}
                       loading="lazy"
                       referrerPolicy="no-referrer"
-                      style={{
-                        filter: 'saturate(0.55) brightness(0.88) contrast(0.92)',
-                      }}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-top"
                     />
                   </div>
 
