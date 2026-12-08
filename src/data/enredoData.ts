@@ -657,11 +657,6 @@ export const FAQ_ITEMS: FaqItem[] = [
     answer: 'Sim. Você pode indicar ajustes no quiz ao escolher uma das propostas ou solicitar uma composição mais personalizada. Nossa equipe confirma a versão final quando houver mudanças antes de produzir.',
   },
   {
-    id: 'inteligencia-artificial',
-    question: 'As músicas são produzidas com inteligência artificial?',
-    answer: 'Utilizamos ferramentas de inteligência artificial e um processo criativo de personalização e revisão para produzir as músicas.',
-  },
-  {
     id: 'qualquer-ocasiao',
     question: 'Posso presentear alguém em qualquer ocasião?',
     answer: 'Sim. As músicas podem ser personalizadas para diferentes pessoas, histórias, sentimentos e ocasiões.',

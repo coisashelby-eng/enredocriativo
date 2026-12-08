@@ -3,7 +3,13 @@
 // Never sends PII (names, stories, lyrics, or personal details).
 
 export const TRACKING_IDS = {
-  metaPixelId: (import.meta.env.VITE_META_PIXEL_ID as string | undefined)?.trim() || '',
+  metaPixelIds: (
+    (import.meta.env.VITE_META_PIXEL_ID as string | undefined)?.trim() ||
+    '3150003618665508,2457099091303416'
+  )
+    .split(',')
+    .map((id) => id.trim())
+    .filter(Boolean),
   ga4Id: (import.meta.env.VITE_GA4_ID as string | undefined)?.trim() || '',
   clarityId: (import.meta.env.VITE_CLARITY_ID as string | undefined)?.trim() || '',
 };
@@ -33,8 +39,8 @@ export function initTracking(): void {
     document.head.appendChild(gaScript);
   }
 
-  // 2. Meta Pixel (Facebook / Instagram Ads)
-  if (TRACKING_IDS.metaPixelId) {
+  // 2. Meta Pixel (Facebook / Instagram Ads — supports multiple Pixel IDs)
+  if (TRACKING_IDS.metaPixelIds.length > 0) {
     type FbqFn = ((...args: unknown[]) => void) & {
       callMethod?: (...args: unknown[]) => void;
       queue?: unknown[][];
@@ -72,7 +78,9 @@ export function initTracking(): void {
       document.head.appendChild(pixelScript);
     }
 
-    win.fbq('init', TRACKING_IDS.metaPixelId);
+    for (const pixelId of TRACKING_IDS.metaPixelIds) {
+      win.fbq('init', pixelId);
+    }
     win.fbq('track', 'PageView');
   }
 
