@@ -1,7 +1,7 @@
 import {relations,traits,memories,feelings,occasions,titles,genres,voices,atmospheres} from './biblioteca.mjs';
 export const VERSION='1.0.0';
 export const WHATSAPP='5588999065051';
-export const plans={musical:{label:'Enredo Musical',cents:2990,includes:['Música completa personalizada','Letra']},memorias:{label:'Enredo Memórias',cents:4490,includes:['Música completa personalizada','Letra','Capa musical personalizada','Miniensaio digital com 2 fotografias']}};
+export const plans={musical:{label:'Enredo Musical',cents:2990,includes:['Arquivo de áudio com a sua música completa e personalizada','Letra']},memorias:{label:'Enredo Memórias',cents:4490,includes:['Arquivo de áudio com a sua música completa e personalizada','Letra','Capa musical personalizada','Miniensaio digital com 2 fotografias']}};
 const own=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k);
 const options=(o,keys=Object.keys(o))=>keys.map(id=>({id,label:o[id].label}));
 const clean=(v,max=80)=>String(v??'').normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim().slice(0,max).trim();

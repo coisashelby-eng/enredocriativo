@@ -34,8 +34,6 @@ export interface CompositionQuizState {
   adjustment: LyricAdjustment;
   notes: string;
   plan: PlanId | null;
-  customerName: string;
-  customerEmail: string;
 }
 
 export const INITIAL_COMPOSITION_STATE: CompositionQuizState = {
@@ -58,8 +56,6 @@ export const INITIAL_COMPOSITION_STATE: CompositionQuizState = {
   adjustment: 'none',
   notes: '',
   plan: null,
-  customerName: '',
-  customerEmail: '',
 };
 
 export const LYRIC_AFFECTING_FIELDS: ReadonlyArray<keyof CompositionQuizState> = [
@@ -245,9 +241,6 @@ export function validateCompositionStep(
   if (step === 7) {
     const step6 = validateCompositionStep(6, state);
     if (!step6.valid) return step6;
-    if (state.customerEmail.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.customerEmail.trim())) {
-      return { valid: false, error: 'Confira o e-mail informado.' };
-    }
     return { valid: true };
   }
 
@@ -305,11 +298,7 @@ export function buildMotorOrderAndWhatsApp(state: CompositionQuizState): {
       plan: state.plan,
     }
   );
-  const message = [
-    orderMessage(order),
-    state.customerName.trim() && `Nome do cliente: ${state.customerName.trim()}`,
-    state.customerEmail.trim() && `E-mail: ${state.customerEmail.trim()}`,
-  ].filter(Boolean).join('\n');
+  const message = orderMessage(order);
   const url = makeWhatsAppLink(message);
   return { message, url };
 }

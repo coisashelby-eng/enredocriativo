@@ -574,7 +574,7 @@ export const PLANS: Record<PlanId, PlanOption> = {
     priceFormatted: 'R$ 29,90',
     shortDescription: 'Sua história transformada em uma canção exclusiva.',
     features: [
-      { text: 'Música completa e personalizada.' },
+      { text: 'Arquivo de áudio com a sua música completa e personalizada.' },
       { text: 'Letra criada a partir da sua história.' },
       { text: 'Estilo musical à sua escolha.' },
     ],
@@ -591,7 +591,7 @@ export const PLANS: Record<PlanId, PlanOption> = {
     features: [
       {
         highlight: 'Tudo do plano Musical:',
-        text: 'música completa e personalizada com letra criada a partir da sua história.',
+        text: 'arquivo de áudio com a sua música completa e a letra criada a partir da sua história.',
       },
       {
         highlight: 'Capa musical personalizada,',

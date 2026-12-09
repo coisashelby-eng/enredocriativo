@@ -74,3 +74,16 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Keep tap targets steady while retaining pinch-to-zoom. */
+:where(button, a, label, input, select, textarea) {
+  touch-action: manipulation;
+}
+:is(button, a, label):is(:hover, :active)[class*="scale-"] {
+  scale: 1;
+}
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]), textarea, select {
+    font-size: max(16px, 1em);
+  }
+}

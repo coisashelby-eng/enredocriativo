@@ -1321,8 +1321,6 @@ export const PersonalizationModal: React.FC<PersonalizationModalProps> = ({
               </div>
 
               <div className="mt-4 grid gap-3 enredo-glass rounded-2xl p-4">
-                <label>Nome<input autoComplete="name" maxLength={100} value={orderState.customerName} onChange={e => updateField('customerName', e.target.value)} className="block w-full mt-1 rounded-xl bg-[#101010] p-3" /></label>
-                <label>E-mail<input type="email" autoComplete="email" maxLength={254} value={orderState.customerEmail} onChange={e => updateField('customerEmail', e.target.value)} className="block w-full mt-1 rounded-xl bg-[#101010] p-3" /></label>
                 <strong>Você está a um passo de transformar sua história em música!</strong>
                 <p className="text-sm text-[#EDE6CF]/80">Envie seu pedido pelo WhatsApp e aguarde a criação da sua música personalizada. Você poderá ouvir a prévia antes de decidir pela compra.</p>
               </div>
@@ -1425,6 +1423,9 @@ export const PersonalizationModal: React.FC<PersonalizationModalProps> = ({
             </button>
           ) : (
             <div className="space-y-3">
+              <p className="text-center text-sm font-semibold text-[#B5E34B]">
+                Primeiro, você ouve a prévia. Só paga se aprovar.
+              </p>
               <button
                 type="button"
                 onClick={handleSendWhatsApp}
