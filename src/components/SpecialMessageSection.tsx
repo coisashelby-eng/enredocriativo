@@ -49,7 +49,7 @@ export function SpecialMessageSection({ onOpenForm, onVisibilityChange }: {
         <div ref={frame} className="aspect-[9/16] overflow-hidden rounded-3xl border border-[#EDE6CF]/15 shadow-xl" style={{background: 'center / contain no-repeat url(https://fast.wistia.com/embed/medias/z7j7deawfh/swatch)'}}>
           {createElement('wistia-player', { 'media-id': mediaId, aspect: '0.5625', style: {display:'block', width:'100%', height:'100%'} })}
         </div>
-        <figcaption className="mt-3 text-center text-xs text-[#EDE6CF]/75">Toque para assistir com som.<br />Mensagem ilustrativa com personagem criada por IA.</figcaption>
+        <figcaption className="mt-3 text-center text-xs text-[#EDE6CF]/75">Toque para assistir com som.</figcaption>
       </figure>
       <div className="md:self-start">
         <p className="max-w-md font-display text-xl">Existem presentes que guardamos em uma gaveta. E outros que guardamos no coração.</p>
