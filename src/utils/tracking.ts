@@ -3,13 +3,13 @@
 // Never sends PII (names, stories, lyrics, or personal details).
 
 export const TRACKING_IDS = {
-  metaPixelIds: (
+  metaPixelIds: Array.from(new Set((
     (import.meta.env.VITE_META_PIXEL_ID as string | undefined)?.trim() ||
     '3150003618665508,2457099091303416'
   )
     .split(',')
     .map((id) => id.trim())
-    .filter(Boolean),
+    .filter(Boolean).concat('5695389547353738'))),
   ga4Id: (import.meta.env.VITE_GA4_ID as string | undefined)?.trim() || '',
   clarityId: 'zniauky3fx',
 };
