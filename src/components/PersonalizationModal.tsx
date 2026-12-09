@@ -117,6 +117,7 @@ export const PersonalizationModal: React.FC<PersonalizationModalProps> = ({
     }
   }, [isOpen, currentStep, orderState, onChangeOrder]);
 
+  const lastSent = useRef<string | null>(null);
   if (!isOpen) return null;
 
   const formattedStepCounter = `0${currentStep}/0${TOTAL_STEPS}`;
@@ -213,7 +214,7 @@ export const PersonalizationModal: React.FC<PersonalizationModalProps> = ({
   };
 
   let preparedOrder: { message: string; url: string } | null = null;
-  if (currentStep === 7 && orderState.confirmed && orderState.choice && orderState.plan) {
+  if (currentStep === 7 && orderState.choice && orderState.plan) {
     try {
       preparedOrder = buildMotorOrderAndWhatsApp(orderState);
     } catch {
@@ -232,7 +233,10 @@ export const PersonalizationModal: React.FC<PersonalizationModalProps> = ({
       setValidationError(null);
       setWaLaunched(true);
       setShowMessagePreview(true);
-      trackEnredoEvent('complete_form', { plan: orderState.plan ?? 'none' });
+      if (lastSent.current !== orderPayload.message) {
+        trackEnredoEvent('complete_form', { plan: orderState.plan ?? 'none' });
+        lastSent.current = orderPayload.message;
+      }
       trackEnredoEvent('click_whatsapp_order', { plan: orderState.plan ?? 'none' });
       window.open(orderPayload.url, '_blank', 'noopener,noreferrer');
     } catch (err) {
@@ -276,6 +280,7 @@ export const PersonalizationModal: React.FC<PersonalizationModalProps> = ({
     <div
       ref={modalScrollRef}
       className="fixed inset-0 z-50 bg-[#101010]/95 backdrop-blur-2xl overflow-y-auto flex flex-col justify-between"
+      data-clarity-mask="true"
       role="dialog"
       aria-modal="true"
       aria-label="Criar minha música Enredo"
@@ -1315,39 +1320,12 @@ export const PersonalizationModal: React.FC<PersonalizationModalProps> = ({
                 </div>
               </div>
 
-              {/* Trust & Seriousness Disclosure */}
-              <div className="mt-4 enredo-glass rounded-2xl p-4 flex items-start gap-3">
-                <WaveformBarsIcon active className="shrink-0 mt-0.5" />
-                <p className="text-xs sm:text-sm text-[#EDE6CF]/85 leading-relaxed">
-                  Cada música é criada especialmente para você. Envie o pedido somente se tiver interesse real em adquirir o produto caso goste do resultado. Você ouvirá a prévia antes de pagar.
-                </p>
+              <div className="mt-4 grid gap-3 enredo-glass rounded-2xl p-4">
+                <label>Nome<input autoComplete="name" maxLength={100} value={orderState.customerName} onChange={e => updateField('customerName', e.target.value)} className="block w-full mt-1 rounded-xl bg-[#101010] p-3" /></label>
+                <label>E-mail<input type="email" autoComplete="email" maxLength={254} value={orderState.customerEmail} onChange={e => updateField('customerEmail', e.target.value)} className="block w-full mt-1 rounded-xl bg-[#101010] p-3" /></label>
+                <strong>Você está a um passo de transformar sua história em música!</strong>
+                <p className="text-sm text-[#EDE6CF]/80">Envie seu pedido pelo WhatsApp e aguarde a criação da sua música personalizada. Você poderá ouvir a prévia antes de decidir pela compra.</p>
               </div>
-
-              {/* Mandatory Unchecked Confirmation Checkbox */}
-              <label className="mt-4 flex items-start gap-3 cursor-pointer select-none">
-                <input
-                  id="final-confirmation-checkbox"
-                  type="checkbox"
-                  checked={orderState.confirmed}
-                  onChange={(e) => {
-                    setValidationError(null);
-                    trackEnredoEvent('confirm_order_intent', {
-                      confirmed: e.target.checked,
-                      plan: orderState.plan ?? 'none',
-                    });
-                    onChangeOrder((prev) => ({
-                      ...prev,
-                      confirmed: e.target.checked,
-                    }));
-                  }}
-                  className="mt-0.5 w-5 h-5 rounded-md accent-[#B5E34B] cursor-pointer shrink-0"
-                />
-                <span className="text-xs sm:text-sm text-[#EDE6CF]/90 leading-snug">
-                  Estou ciente do valor informado e tenho intenção real de adquirir o produto caso goste da prévia.
-                </span>
-              </label>
-
-              {/* Optional toggle to inspect/copy full message once confirmed */}
               {preparedOrder && (
                 <div className="mt-4 space-y-3">
                   {!waLaunched && (
@@ -1404,7 +1382,8 @@ export const PersonalizationModal: React.FC<PersonalizationModalProps> = ({
 
                       <div className="flex flex-col sm:flex-row gap-2.5">
                         <a
-                          href={preparedOrder.url}
+                          href={`https://wa.me/${WHATSAPP}`}
+                          onClick={event => { event.preventDefault(); handleSendWhatsApp(); }}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex-1 py-3 px-5 rounded-full font-bold text-xs sm:text-sm enredo-pill-cta flex items-center justify-center gap-2"
@@ -1448,23 +1427,18 @@ export const PersonalizationModal: React.FC<PersonalizationModalProps> = ({
             <div className="space-y-3">
               <button
                 type="button"
-                disabled={!orderState.confirmed}
                 onClick={handleSendWhatsApp}
-                className={`w-full py-4 px-6 rounded-full font-bold text-base flex items-center justify-center gap-3 transition-all ${
-                  orderState.confirmed
-                    ? 'enredo-pill-cta active:scale-98 cursor-pointer'
-                    : 'bg-[#242424] text-[#EDE6CF]/40 border border-[#EDE6CF]/15 cursor-not-allowed'
-                }`}
+                className="w-full py-4 px-6 rounded-full font-bold flex items-center justify-center gap-3 enredo-pill-cta cursor-pointer"
               >
                 <MessageCircle className="w-5 h-5" />
-                <span>Enviar pedido pelo WhatsApp</span>
+                <span>Enviar meu pedido pelo WhatsApp</span>
                 <ArrowRight className="w-5 h-5" />
               </button>
 
               <div className="flex items-start gap-2.5 px-2 text-xs text-[#EDE6CF]/70">
                 <ShieldCheck className="w-4 h-4 text-[#B5E34B] shrink-0 mt-0.5" />
                 <p>
-                  <strong className="text-[#EDE6CF]">Pagamento agora: R$ 0,00.</strong> Este envio não é uma compra confirmada nem cobrança. Você ouve a prévia pelo WhatsApp e só paga se gostar.
+                  Sem compromisso de compra. Você só paga se aprovar a prévia.
                 </p>
               </div>
             </div>

@@ -27,6 +27,8 @@ import { PlansFaqFooterSection } from './components/PlansFaqFooterSection';
 import { PersonalizationModal } from './components/PersonalizationModal';
 import { LegalModal } from './components/LegalModal';
 
+import { SpecialMessageSection } from './components/SpecialMessageSection';
+
 export default function App() {
   const [orderState, setOrderState] = useState<CompositionQuizState>(INITIAL_COMPOSITION_STATE);
   const [modalOpenKey, setModalOpenKey] = useState(0);
@@ -100,7 +102,8 @@ export default function App() {
     }
   };
 
-  const hideFloatingCta =
+  const [messageVisible, setMessageVisible] = useState(false);
+  const hideFloatingCta = messageVisible ||
     !showFloatingMobileCta || isFormOpen || isVideoViewerOpen || legalModalType !== null;
 
   return (
@@ -115,6 +118,8 @@ export default function App() {
           onOpenForm={(preset) => openPersonalizationForm(preset)}
           onScrollToExamples={scrollToExamples}
         />
+
+        <SpecialMessageSection onOpenForm={() => openPersonalizationForm()} onVisibilityChange={setMessageVisible} />
 
         {/* MÉTRICAS DE PROVA SOCIAL */}
         <SocialProofMetricsSection />

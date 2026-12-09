@@ -48,25 +48,23 @@ export function createLyrics(raw){
   return {id:i===0?'A':'B',title,style:i===0?'Direta e sentimental':'Poética e delicada',sections,text};
  });
 }
-export function createOrder(raw,{choice,adjustment='none',notes='',plan,confirmed=false}={}){
+export function createOrder(raw,{choice,adjustment='none',notes='',plan}={}){
  const answers=normalizeAnswers(raw),lyrics=createLyrics(answers);
  pick(choice,['A','B','custom'],'letra');pick(adjustment,['none','add'],'personalização');
  if(!own(plans,plan))throw new Error('Selecione um plano.');
- if(confirmed!==true)throw new Error('Confirme seu interesse real antes de enviar o pedido.');
  const extra=clean(notes,800);
  if((choice==='custom'||adjustment==='add')&&!extra&&!answers.story)throw new Error('Conte o que gostaria de acrescentar ou alterar.');
  const selected=choice==='custom'?lyrics:lyrics.filter(l=>l.id===choice);
- return {version:VERSION,answers,choice,adjustment:choice==='custom'?'custom':adjustment,notes:extra,plan,confirmed,lyrics:selected};
+ return {version:VERSION,answers,choice,adjustment:choice==='custom'?'custom':adjustment,notes:extra,plan,lyrics:selected};
 }
 export function orderMessage(o){
- if(!o||!o.confirmed||!own(plans,o.plan)||!o.lyrics?.length)throw new Error('Pedido incompleto.');
+ if(!o||!own(plans,o.plan)||!o.lyrics?.length)throw new Error('Pedido incompleto.');
  const a=o.answers,p=plans[o.plan];
  const lines=['Olá, Enredo! Quero encomendar minha música personalizada.','',`*PEDIDO ENREDO — ${VERSION}*`,`Destinatário: ${a.name||'Não informado'}`,`Mencionar nome na letra: ${a.useName?'Sim':'Não'}`,`Relacionamento: ${relations[a.relation].label}`,`Ocasião: ${occasions[a.occasion].label}`,`Característica: ${traits[a.trait].label}`,`Lembrança: ${memories[a.memory].label}`,`Sentimento: ${feelings[a.feeling].label}`];
  if(a.years)lines.push(`Tempo de relacionamento: ${a.years} ano(s)`);
  if(a.sender)lines.push(`De: ${a.sender}`);
  lines.push(`Gênero: ${a.genre}`,`Voz: ${a.voice}`,`Atmosfera: ${a.atmosphere}`,`Detalhes da história: ${a.story||'Não informados'}`,'',`*PLANO: ${p.label}*`,...p.includes.map(s=>`• ${s}`),`Total: ${formatPrice(p.cents)}`,'Pagamento agora: R$ 0,00. Pagamento somente após aprovação da prévia.','',`*LETRA:* ${o.choice==='custom'?'Nenhuma aprovada; enviar as duas bases para composição personalizada':o.adjustment==='add'?'Base escolhida, aguardando ajustes':'Base escolhida, sem ajustes solicitados'}`,`Alterações solicitadas: ${o.notes||'Nenhuma alteração adicional informada'}`);
  for(const l of o.lyrics)lines.push('',`*LETRA ${l.id} — ${l.title}*`,l.text);
- lines.push('','Confirmo que conheço o valor e tenho intenção real de adquirir o produto caso goste da prévia.');
  return lines.join('\n');
 }
 export function makeWhatsAppLink(message,phone=WHATSAPP){

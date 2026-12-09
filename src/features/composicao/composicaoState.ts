@@ -34,7 +34,8 @@ export interface CompositionQuizState {
   adjustment: LyricAdjustment;
   notes: string;
   plan: PlanId | null;
-  confirmed: boolean;
+  customerName: string;
+  customerEmail: string;
 }
 
 export const INITIAL_COMPOSITION_STATE: CompositionQuizState = {
@@ -57,7 +58,8 @@ export const INITIAL_COMPOSITION_STATE: CompositionQuizState = {
   adjustment: 'none',
   notes: '',
   plan: null,
-  confirmed: false,
+  customerName: '',
+  customerEmail: '',
 };
 
 export const LYRIC_AFFECTING_FIELDS: ReadonlyArray<keyof CompositionQuizState> = [
@@ -92,7 +94,6 @@ export function applyQuizUpdate<K extends keyof CompositionQuizState>(
   const next: CompositionQuizState = {
     ...prev,
     [field]: value,
-    confirmed: false,
   };
 
   if (field === 'relation' && value !== prev.relation) {
@@ -244,11 +245,8 @@ export function validateCompositionStep(
   if (step === 7) {
     const step6 = validateCompositionStep(6, state);
     if (!step6.valid) return step6;
-    if (state.confirmed !== true) {
-      return {
-        valid: false,
-        error: 'Confirme seu interesse real na aquisição do produto antes de enviar pelo WhatsApp.',
-      };
+    if (state.customerEmail.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.customerEmail.trim())) {
+      return { valid: false, error: 'Confira o e-mail informado.' };
     }
     return { valid: true };
   }
@@ -305,10 +303,13 @@ export function buildMotorOrderAndWhatsApp(state: CompositionQuizState): {
       notes:
         state.choice === 'custom' || state.adjustment === 'add' ? state.notes : '',
       plan: state.plan,
-      confirmed: state.confirmed,
     }
   );
-  const message = orderMessage(order);
+  const message = [
+    orderMessage(order),
+    state.customerName.trim() && `Nome do cliente: ${state.customerName.trim()}`,
+    state.customerEmail.trim() && `E-mail: ${state.customerEmail.trim()}`,
+  ].filter(Boolean).join('\n');
   const url = makeWhatsAppLink(message);
   return { message, url };
 }

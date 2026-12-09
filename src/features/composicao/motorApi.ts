@@ -98,7 +98,6 @@ export interface CreateOrderOptions {
   adjustment?: LyricAdjustment;
   notes?: string;
   plan: PlanId;
-  confirmed: boolean;
 }
 
 export interface CompositionOrder {
@@ -108,7 +107,6 @@ export interface CompositionOrder {
   adjustment: LyricAdjustment | 'custom';
   notes: string;
   plan: PlanId;
-  confirmed: boolean;
   lyrics: LyricProposal[];
 }
 

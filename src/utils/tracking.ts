@@ -11,7 +11,7 @@ export const TRACKING_IDS = {
     .map((id) => id.trim())
     .filter(Boolean),
   ga4Id: (import.meta.env.VITE_GA4_ID as string | undefined)?.trim() || '',
-  clarityId: (import.meta.env.VITE_CLARITY_ID as string | undefined)?.trim() || '',
+  clarityId: 'zniauky3fx',
 };
 
 let initialized = false;
@@ -85,7 +85,7 @@ export function initTracking(): void {
   }
 
   // 3. Microsoft Clarity (Heatmaps & Real-time Session Recordings)
-  if (TRACKING_IDS.clarityId) {
+  window.addEventListener('enredo:analytics-consent-granted', () => {
     type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[][] };
     const win = window as unknown as {
       clarity?: ClarityFn;
@@ -105,6 +105,5 @@ export function initTracking(): void {
       clarityScript.src = `https://www.clarity.ms/tag/${encodeURIComponent(TRACKING_IDS.clarityId)}`;
       document.head.appendChild(clarityScript);
     }
-  }
+  }, { once: true });
 }
-
