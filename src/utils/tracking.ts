@@ -85,25 +85,23 @@ export function initTracking(): void {
   }
 
   // 3. Microsoft Clarity (Heatmaps & Real-time Session Recordings)
-  window.addEventListener('enredo:analytics-consent-granted', () => {
-    type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[][] };
-    const win = window as unknown as {
-      clarity?: ClarityFn;
-    };
-    if (!win.clarity) {
-      const clarityFn: ClarityFn = Object.assign(
-        function (...args: unknown[]) {
-          clarityFn.q = clarityFn.q || [];
-          clarityFn.q.push(args);
-        },
-        { q: [] as unknown[][] }
-      );
-      win.clarity = clarityFn;
+  type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[][] };
+  const win = window as unknown as {
+    clarity?: ClarityFn;
+  };
+  if (!win.clarity) {
+    const clarityFn: ClarityFn = Object.assign(
+      function (...args: unknown[]) {
+        clarityFn.q = clarityFn.q || [];
+        clarityFn.q.push(args);
+      },
+      { q: [] as unknown[][] }
+    );
+    win.clarity = clarityFn;
 
-      const clarityScript = document.createElement('script');
-      clarityScript.async = true;
-      clarityScript.src = `https://www.clarity.ms/tag/${encodeURIComponent(TRACKING_IDS.clarityId)}`;
-      document.head.appendChild(clarityScript);
-    }
-  }, { once: true });
+    const clarityScript = document.createElement('script');
+    clarityScript.async = true;
+    clarityScript.src = `https://www.clarity.ms/tag/${encodeURIComponent(TRACKING_IDS.clarityId)}`;
+    document.head.appendChild(clarityScript);
+  }
 }
